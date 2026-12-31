@@ -109,3 +109,9 @@ If you find our work useful, please cite it in your research:
   year={2024},
 }
 ```
+
+## License
+
+Copyright 2026 Concordia Data Systems (CoDS) Lab, Concordia University, and the authors. Licensed under the [Apache License 2.0](LICENSE).
+
+Third-party code keeps its original license, including the GNN methods in `GNN-Methods`.
