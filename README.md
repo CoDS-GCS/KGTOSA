@@ -1,18 +1,23 @@
-## KGTOSA: Task-Oriented GNNs Training on Large Knowledge Graphs for Accurate and Efficient Modeling. 
-<p style="color:blue">Accepted ICDE-2024</p>
-<p>Hussein Abdallah, Walid Afandi, Panos Kalnis, and Essam Mansour
-<br>
-Contact: Hussein Abdallah (hussein.abdallah@mail.conocrdia.ca)
-</p>
-<a href="https://arxiv.org/abs/2403.05752">Latest version of the paper.</a>
-<p>Abstract: A Knowledge Graph (KG) is a heterogeneous graph encompassing a diverse range of node and edge types. Heterogeneous Graph Neural Networks (HGNNs) are popular for training machine learning tasks like node classification and link prediction on KGs. However, HGNN methods exhibit excessive complexity influenced by the KG’s size, density, and the number of node and edge types. AI practitioners handcraft a subgraph of a KG G relevant to a specific task. We refer to this subgraph as a task-oriented subgraph (TOSG), which contains a subset of taskrelated node and edge types in G. Training the task using TOSG instead of G alleviates the excessive computation required for a large KG. Crafting the TOSG demands a deep understanding of the KG’s structure and the task’s objectives. Hence, it is challenging and time-consuming. This paper proposes KG-TOSA, an approach to automate the TOSG extraction for task-oriented HGNN training on a large KG. In KG-TOSA, we define a generic graph pattern that captures the KG’s local and global structure relevant to a specific task. We explore different techniques to extract subgraphs matching our graph pattern: namely (i) two techniques sampling around targeted nodes using biased random walk or influence scores, and (ii) a SPARQL-based extraction method leveraging RDF engines’ built-in indices. Hence, it achieves negligible preprocessing overhead compared to the sampling techniques. We develop a benchmark of real KGs of large sizes and various tasks for node classification and link prediction. Our experiments show that KG-TOSA helps state-of-the-art HGNN methods reduce training time and memory usage by up to 70% while improving the model performance, e.g., accuracy and inference time.</p>
+# KGTOSA: Task-Oriented GNN Training on Large Knowledge Graphs
+
+KGTOSA reduces the cost of training graph neural networks (GNNs) on a large knowledge graph. It extracts the subgraph that matters for a given task and trains the model on it, not on the full graph. The extraction uses SPARQL queries and the built-in indices of the RDF engine.
+
+**Paper:** [Task-Oriented GNNs Training on Large Knowledge Graphs for Accurate and Efficient Modeling](https://ieeexplore.ieee.org/document/10597998), ICDE 2024. [arXiv](https://arxiv.org/abs/2403.05752)
+
+**Main result:** Up to 70% less training time and memory usage for state-of-the-art GNN methods, with better model performance. The knowledge graphs have up to 42 million nodes and 400 million edges.
+
+[Installation](#installation) | [Datasets](#kgtosa-and-full-graph-datasets) | [Train a model](#train-your-model) | [Citation](#citing-our-work)
+
 <center>
 <figure>
   <img src="KGTOSA_BGP.png" width="400" />
   <figcaption>Fig.1: The TOSG’s generic graph pattern is based on two parameters: (i) the direction (outgoing and incoming) predicates, and (i) the number of hops.</figcaption>
 </figure>
 </center>
-<p><h3>KGTOSA is the HGNN sampler utilized by KGNet system (<a href="https://github.com/CoDS-GCS/KGNET">Published at ICDE2023</a>).</h3> </h3></p>
+
+KGTOSA is the training sampler of the [KGNet](https://github.com/CoDS-GCS/KGNET) platform (ICDE 2023).
+
+**Contact:** Hussein Abdallah (hussein.abdallah@mail.concordia.ca)
 
 ## Installation
 * Clone the `KGTOSA` repo 
